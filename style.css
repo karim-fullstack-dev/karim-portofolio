@@ -1206,6 +1206,179 @@ footer {
 }
 
 /* ==========================================================
+   INTRO SCREEN (opening animation)
+   ========================================================== */
+.intro {
+    --prog: 0;
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    place-items: center;
+    cursor: pointer;
+}
+
+.intro-active .intro {
+    display: grid;
+}
+
+/* no scrolling while the intro plays */
+html.intro-active,
+html.intro-active body {
+    overflow: hidden;
+}
+
+/* the black screen is two halves that slide apart at the end */
+.intro::before,
+.intro::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 50.5%;
+    background: var(--ink);
+    transition: transform 0.9s cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+.intro::before {
+    top: 0;
+}
+
+.intro::after {
+    bottom: 0;
+}
+
+.intro.leaving::before {
+    transform: translateY(-101%);
+}
+
+.intro.leaving::after {
+    transform: translateY(101%);
+}
+
+.intro-inner {
+    position: relative;
+    z-index: 1;
+    padding: 0 20px;
+    text-align: center;
+    transition: opacity 0.4s, transform 0.6s;
+}
+
+.intro.leaving .intro-inner,
+.intro.leaving .intro-hint {
+    opacity: 0;
+    transform: scale(1.06);
+}
+
+/* gold light behind the name */
+.intro-inner::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: 50%;
+    top: 50%;
+    width: 560px;
+    height: 560px;
+    max-width: 120vw;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle, rgba(212, 175, 55, 0.22), transparent 65%);
+    animation: breathe 4s ease-in-out infinite;
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+@keyframes letterUp {
+    to { transform: none; }
+}
+
+.intro-code {
+    margin-bottom: 18px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--gold);
+    opacity: 0;
+    animation: fadeIn 0.6s ease 0.1s forwards;
+}
+
+.intro-name {
+    display: flex;
+    justify-content: center;
+    overflow: hidden;
+    padding-bottom: 0.06em;
+    font-family: var(--font-display);
+    font-size: clamp(56px, 14vw, 140px);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: 0.04em;
+}
+
+.intro-name span {
+    display: inline-block;
+    transform: translateY(115%);
+    background: var(--gold-grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 26px rgba(212, 175, 55, 0.45));
+    animation: letterUp 0.8s var(--ease) forwards;
+    animation-delay: calc(0.25s + var(--i) * 0.09s);
+}
+
+.intro-role {
+    margin-top: 4px;
+    font-size: 15px;
+    letter-spacing: 0.1em;
+    color: var(--text-soft);
+    opacity: 0;
+    animation: fadeIn 0.8s ease 1s forwards;
+}
+
+.intro-bar {
+    width: min(320px, 70vw);
+    height: 2px;
+    margin: 36px auto 12px;
+    overflow: hidden;
+    background: var(--line);
+    border-radius: 2px;
+}
+
+.intro-bar i {
+    display: block;
+    height: 100%;
+    background: var(--gold-grad);
+    box-shadow: 0 0 14px rgba(212, 175, 55, 0.9);
+    transform-origin: left;
+    transform: scaleX(var(--prog));
+}
+
+.intro-count {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.intro-hint {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 28px;
+    z-index: 1;
+    text-align: center;
+    font-size: 12px;
+    color: #6f654a;
+    transition: opacity 0.4s;
+}
+
+/* hold the hero animations until the intro has opened */
+.intro-hold .hero-copy > *,
+.intro-hold .hero-copy h1,
+.intro-hold .hero-visual {
+    animation-play-state: paused;
+}
+
+/* ==========================================================
    RESPONSIVE
    ========================================================== */
 @media (max-width: 900px) {
