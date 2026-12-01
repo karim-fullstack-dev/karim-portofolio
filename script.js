@@ -103,6 +103,9 @@ document.addEventListener("DOMContentLoaded", function () {
     // ===== HERO: CODE EDITOR TYPING =====
     var codeElement = document.getElementById("code");
 
+    // the typing starts when the intro screen is done (see INTRO SCREEN below)
+    var startTyping = function () {};
+
     // colors the code (keywords, keys, strings, booleans, comments)
     function highlight(text) {
         var safe = text
@@ -151,7 +154,9 @@ document.addEventListener("DOMContentLoaded", function () {
                 }
             };
 
-            setTimeout(typeNext, 900);
+            startTyping = function () {
+                setTimeout(typeNext, 700);
+            };
         }
     }
 
@@ -300,6 +305,65 @@ document.addEventListener("DOMContentLoaded", function () {
                 browser.style.transform = "";
             });
         });
+    }
+
+    // ===== INTRO SCREEN =====
+    var root = document.documentElement;
+    var intro = document.getElementById("intro");
+
+    if (intro && root.classList.contains("intro-active")) {
+        var countText = intro.querySelector(".intro-count");
+        var introDuration = 2400;
+        var introStart = null;
+        var introFrame = 0;
+        var introLeaving = false;
+
+        // the screen splits open, then the hero starts
+        var leaveIntro = function () {
+            if (introLeaving) return;
+            introLeaving = true;
+            window.cancelAnimationFrame(introFrame);
+            intro.classList.add("leaving");
+
+            setTimeout(function () {
+                root.classList.remove("intro-hold");
+                startTyping();
+            }, 450);
+
+            setTimeout(function () {
+                root.classList.remove("intro-active");
+                try {
+                    sessionStorage.setItem("introSeen", "1");
+                } catch (error) {}
+            }, 950);
+        };
+
+        // counts 0% to 100% while the gold bar fills
+        var introStep = function (timestamp) {
+            if (introStart === null) introStart = timestamp;
+
+            var t = Math.min(1, (timestamp - introStart) / introDuration);
+            var eased = 1 - Math.pow(1 - t, 3);
+
+            countText.textContent = Math.round(eased * 100) + "%";
+            intro.style.setProperty("--prog", eased.toFixed(3));
+
+            if (t < 1) {
+                introFrame = window.requestAnimationFrame(introStep);
+            } else {
+                setTimeout(leaveIntro, 300);
+            }
+        };
+
+        introFrame = window.requestAnimationFrame(introStep);
+
+        // click or any key skips the intro
+        intro.addEventListener("click", leaveIntro);
+        document.addEventListener("keydown", function () {
+            if (root.classList.contains("intro-active")) leaveIntro();
+        });
+    } else {
+        startTyping();
     }
 
     // ===== COPY EMAIL BUTTON =====
