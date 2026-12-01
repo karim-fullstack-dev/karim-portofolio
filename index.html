@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Karim, junior web developer from Prabumulih. Clean, responsive websites built with HTML, CSS, and JavaScript.">
+    <meta name="theme-color" content="#050505">
+    <title>Karim | Web Developer Portfolio</title>
+
+    <!-- lets the CSS hide reveal-on-scroll items only when JavaScript is running -->
+    <script>document.documentElement.classList.add("js");</script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="cursor-glow" aria-hidden="true"></div>
+
+    <!-- NAVBAR -->
+    <header class="site-header">
+        <nav class="nav container" aria-label="Main">
+            <a href="#home" class="logo">KARIM<span>.</span></a>
+
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
+                <span></span>
+                <span></span>
+            </button>
+
+            <div class="nav-menu" id="nav-menu">
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <a href="#contact" class="nav-cta">Hire me</a>
+            </div>
+        </nav>
+        <span class="progress" aria-hidden="true"></span>
+    </header>
+
+    <main id="main">
+
+        <!-- HOME -->
+        <section id="home" class="hero">
+
+            <div class="hero-glow" aria-hidden="true"></div>
+            <canvas id="sparks" aria-hidden="true"></canvas>
+
+            <div class="container hero-grid">
+
+                <div class="hero-copy">
+                    <p class="status"><span class="status-dot"></span>Open to freelance work and junior roles</p>
+
+                    <h1>Clean, responsive websites, built from scratch.</h1>
+
+                    <p class="hero-text">
+                        Hi, I'm Karim, a junior web developer from Prabumulih.
+                        I build real projects with HTML, CSS, and JavaScript,
+                        including a finance tracker and an ordering site for
+                        small food businesses.
+                    </p>
+
+                    <div class="hero-buttons">
+                        <a href="#projects" class="button">See my projects</a>
+                        <a href="#contact" class="button ghost">Contact me</a>
+                    </div>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="editor" aria-label="Code editor showing Karim's profile">
+                        <div class="editor-bar">
+                            <div class="dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                            <p class="tab">karim.js</p>
+                        </div>
+
+                        <div class="editor-body">
+                            <div class="gutter" aria-hidden="true">
+                                <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span>
+                            </div>
+<pre class="code" id="code">const karim = {
+  role: "Junior Web Developer",
+  city: "Prabumulih, Indonesia",
+  stack: ["HTML", "CSS", "JavaScript"],
+  building: "sites for small businesses",
+  openToWork: true,
+};
+
+// next: your project</pre>
+                        </div>
+
+                        <div class="editor-status">
+                            <span>JavaScript</span>
+                            <span class="editor-live"><i></i>Open to work</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- TECH MARQUEE -->
+        <div class="marquee" aria-hidden="true">
+            <div class="marquee-track">
+                <ul class="marquee-group">
+                    <li>HTML</li>
+                    <li>CSS</li>
+                    <li>JavaScript</li>
+                    <li>GitHub</li>
+                    <li>Responsive Design</li>
+                    <li>Hand-written Code</li>
+                </ul>
+                <ul class="marquee-group">
+                    <li>HTML</li>
+                    <li>CSS</li>
+                    <li>JavaScript</li>
+                    <li>GitHub</li>
+                    <li>Responsive Design</li>
+                    <li>Hand-written Code</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ABOUT -->
+        <section id="about" class="section section--alt">
+            <div class="container about-grid">
+
+                <div class="about-text reveal">
+                    <h2>About me</h2>
+                    <p>
+                        I'm Karim, a junior web developer from Prabumulih.
+                        I started with HTML and CSS, added JavaScript, and now
+                        I build whole pages myself: layout, responsive design,
+                        and the small interactions that make a site feel alive.
+                    </p>
+                    <p>
+                        Right now I'm focused on websites for small businesses,
+                        like online menus and order pages. Everything on this
+                        page is hand-written, with no templates and no frameworks.
+                    </p>
+                </div>
+
+                <dl class="facts" data-stagger>
+                    <div>
+                        <dt>Based in</dt>
+                        <dd>Prabumulih, South Sumatra</dd>
+                    </div>
+                    <div>
+                        <dt>Focus</dt>
+                        <dd>Front-end: HTML, CSS, JavaScript</dd>
+                    </div>
+                    <div>
+                        <dt>Building</dt>
+                        <dd>Websites for small businesses</dd>
+                    </div>
+                    <div>
+                        <dt>Available for</dt>
+                        <dd>Freelance projects and junior roles</dd>
+                    </div>
+                </dl>
+
+            </div>
+        </section>
+
+        <!-- SKILLS -->
+        <section id="skills" class="section">
+            <div class="container">
+
+                <div class="section-head reveal">
+                    <h2>What I work with</h2>
+                    <p>The tools I use to turn an idea into a working website.</p>
+                </div>
+
+                <ul class="toolbox" data-stagger>
+                    <li data-spot>
+                        <h3>HTML</h3>
+                        <p>Clear page structure and semantic markup.</p>
+                    </li>
+                    <li data-spot>
+                        <h3>CSS</h3>
+                        <p>Flexbox, grid, and layouts that hold up on phones.</p>
+                    </li>
+                    <li data-spot>
+                        <h3>JavaScript</h3>
+                        <p>Interactions, DOM updates, and form logic.</p>
+                    </li>
+                    <li data-spot>
+                        <h3>GitHub</h3>
+                        <p>Version control, and publishing my projects.</p>
+                    </li>
+                </ul>
+
+            </div>
+        </section>
+
+        <!-- PROJECTS -->
+        <section id="projects" class="section section--alt">
+            <div class="container">
+
+                <div class="section-head reveal">
+                    <h2>Projects</h2>
+                    <p>Two projects built with plain HTML, CSS, and JavaScript.</p>
+                </div>
+
+                <!-- PROJECT 1 -->
+                <article class="project">
+                    <div class="project-preview reveal">
+                        <div class="browser" data-spot>
+                            <div class="browser-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+                            <div class="mock mock-finance" aria-hidden="true">
+                                <div class="mock-balance">
+                                    <small>Balance</small>
+                                    <strong>Rp 2.450.000</strong>
+                                </div>
+                                <div class="mock-bars">
+                                    <i style="--h:38%"></i>
+                                    <i style="--h:62%"></i>
+                                    <i style="--h:46%"></i>
+                                    <i style="--h:80%"></i>
+                                    <i style="--h:54%"></i>
+                                    <i style="--h:70%"></i>
+                                    <i style="--h:92%"></i>
+                                </div>
+                                <div class="mock-rows">
+                                    <p><span>Salary</span><b class="plus">+ 1.500.000</b></p>
+                                    <p><span>Lunch</span><b>- 35.000</b></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-info reveal" style="--d:2">
+                        <h3>Karim Finance Tracker</h3>
+                        <p>
+                            A personal finance tracker for recording income and
+                            spending and seeing your balance at a glance.
+                        </p>
+                        <ul class="tags">
+                            <li>HTML</li>
+                            <li>CSS</li>
+                            <li>JavaScript</li>
+                        </ul>
+                        <div class="link-row">
+                            <a href="#" class="button small">Live demo</a>
+                            <a href="#" class="button small ghost">Source code</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- PROJECT 2 -->
+                <article class="project project--reverse">
+                    <div class="project-preview reveal">
+                        <div class="browser" data-spot>
+                            <div class="browser-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+                            <div class="mock mock-food" aria-hidden="true">
+                                <div class="mock-food-head">
+                                    <strong>ZEALO Food</strong>
+                                    <span>Cart 2</span>
+                                </div>
+                                <div class="mock-menu">
+                                    <div><i style="--c1:#f5d77a;--c2:#b8860b"></i><span>Nasi goreng</span><b>15.000</b></div>
+                                    <div><i style="--c1:#d9a441;--c2:#6b4a14"></i><span>Es teh</span><b>5.000</b></div>
+                                    <div><i style="--c1:#ffe08a;--c2:#c8921a"></i><span>Mie ayam</span><b>13.000</b></div>
+                                    <div><i style="--c1:#e8b44a;--c2:#8a5a0c"></i><span>Bakso</span><b>15.000</b></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-info reveal" style="--d:2">
+                        <h3>ZEALO Food</h3>
+                        <p>
+                            A food-ordering website that helps small businesses
+                            manage their online orders, so customers can browse
+                            the menu and order from their phone.
+                        </p>
+                        <ul class="tags">
+                            <li>HTML</li>
+                            <li>CSS</li>
+                            <li>JavaScript</li>
+                        </ul>
+                        <div class="link-row">
+                            <a href="#" class="button small">Live demo</a>
+                            <a href="#" class="button small ghost">Source code</a>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section id="contact" class="section contact">
+            <div class="container">
+
+                <h2 class="reveal">Have a website in mind? Let's talk.</h2>
+                <p class="contact-text reveal" style="--d:1">Tell me what you need and I'll get back to you by email.</p>
+
+                <div class="email-row reveal" style="--d:2">
+                    <a class="email" href="mailto:karimrim441@gmail.com">karimrim441@gmail.com</a>
+                    <button class="button ghost small" id="copy-email" type="button" aria-live="polite">Copy email</button>
+                </div>
+
+                <ul class="social reveal" style="--d:3">
+                    <li>
+                        <a href="https://github.com/karim-fullstack-dev" target="_blank" rel="noopener noreferrer">GitHub</a>
+                    </li>
+                </ul>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container footer-inner">
+            <p>&copy; 2026 Karim. All rights reserved.</p>
+            <p>Hand-written with HTML, CSS, and JavaScript.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
