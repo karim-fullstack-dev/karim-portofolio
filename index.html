@@ -7,8 +7,26 @@
     <meta name="theme-color" content="#050505">
     <title>Karim | Web Developer Portfolio</title>
 
-    <!-- lets the CSS hide reveal-on-scroll items only when JavaScript is running -->
-    <script>document.documentElement.classList.add("js");</script>
+    <!-- "js" lets the CSS hide reveal-on-scroll items only when JavaScript runs.
+         "intro-active" shows the opening screen once per visit (not for "reduce motion"). -->
+    <script>
+        (function () {
+            var root = document.documentElement;
+            root.classList.add("js");
+
+            try {
+                var seen = sessionStorage.getItem("introSeen");
+                var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+                if (!seen && !reduce) {
+                    root.classList.add("intro-active", "intro-hold");
+                    // safety net: never leave the visitor stuck on the intro
+                    setTimeout(function () {
+                        root.classList.remove("intro-active", "intro-hold");
+                    }, 7000);
+                }
+            } catch (error) {}
+        })();
+    </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,6 +35,24 @@
 </head>
 
 <body>
+
+    <!-- INTRO SCREEN -->
+    <div class="intro" id="intro" aria-hidden="true">
+        <div class="intro-inner">
+            <p class="intro-code">&lt;portfolio status="loading" /&gt;</p>
+
+            <h2 class="intro-name">
+                <span style="--i:0">K</span><span style="--i:1">A</span><span style="--i:2">R</span><span style="--i:3">I</span><span style="--i:4">M</span><span style="--i:5">.</span>
+            </h2>
+
+            <p class="intro-role">Junior Web Developer</p>
+
+            <div class="intro-bar"><i></i></div>
+            <p class="intro-count">0%</p>
+        </div>
+
+        <p class="intro-hint">Click anywhere to skip</p>
+    </div>
 
     <a class="skip-link" href="#main">Skip to content</a>
     <div class="cursor-glow" aria-hidden="true"></div>
@@ -84,15 +120,15 @@
                             <div class="gutter" aria-hidden="true">
                                 <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span>
                             </div>
-<pre class="code" id="code">const karim = {
-  role: "Junior Web Developer",
-  city: "Prabumulih, Indonesia",
-  stack: ["HTML", "CSS", "JavaScript"],
-  building: "sites for small businesses",
-  openToWork: true,
-};
+                        <pre class="code" id="code">const karim = {
+                          role: "Junior Web Developer",
+                          city: "Prabumulih, Indonesia",
+                          stack: ["HTML", "CSS", "JavaScript"],
+                          building: "sites for small businesses",
+                          openToWork: true,
+                        };
 
-// next: your project</pre>
+        // next: your project</pre>
                         </div>
 
                         <div class="editor-status">
